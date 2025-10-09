@@ -1,3 +1,10 @@
+<?php
+    $conn = mysqli_connect("localhost", "root", "", "ferramentaragazzo");
+    if (!$conn) {
+        die("Connection failed: " . mysqli_connect_error());
+    }
+?>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -13,12 +20,12 @@
             <div class="dropdown" id="menuP">
                 <button type="button" class="dropdown-toggle">Prodotti</button>
                 <div class="dropdown-menu">
-                    <div class="dropdown-item" data-value="utensileria" data-href="utensileria.html">Utensileria</div>
-                    <div class="dropdown-item" data-value="giardinaggio" data-href="giardinaggio.html">Giardinaggio</div>
-                    <div class="dropdown-item" data-value="ferramenta" data-href="ferramenta.html">Ferramenta</div>
-                    <div class="dropdown-item" data-value="pitture" data-href="pitture.html">Pitture</div>
-                    <div class="dropdown-item" data-value="pulizia" data-href="pulizia.html">Prodotti per la pulizia</div>
-                    <div class="dropdown-item" data-value="matElettrico" data-href="elettrico.html">Materiale elettrico</div>
+                    <div class="dropdown-item" data-value="utensileria" data-href="utensileria.php">Utensileria</div>
+                    <div class="dropdown-item" data-value="giardinaggio" data-href="giardinaggio.php">Giardinaggio</div>
+                    <div class="dropdown-item" data-value="ferramenta" data-href="ferramenta.php">Ferramenta</div>
+                    <div class="dropdown-item" data-value="pitture" data-href="pitture.php">Pitture</div>
+                    <div class="dropdown-item" data-value="pulizia" data-href="pulizia.php">Prodotti per la pulizia</div>
+                    <div class="dropdown-item" data-value="matElettrico" data-href="matElettrico.php">Materiale elettrico</div>
                 </div>
             </div>
 
@@ -31,91 +38,32 @@
             <h1 class="secTitle">UTENSILERIA</h1>
 
             <table style="border-spacing: 50px;">
-                <tr>
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td>  
-                </tr>
-                <tr>
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td> 
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td>  
-                </tr>
+                <?php
+                    $sql = "SELECT * FROM utensileria";
+                    $result = $conn->query($sql);
+
+                    if ($result) {
+                        $count = 0;
+                        echo "<tr>";
+                        while ($row = $result->fetch_assoc()) {
+                            if ($count > 0 && $count % 5 === 0) {
+                                echo "</tr><tr>";
+                            }
+
+                            echo "<td>";
+                            echo "<div class='section-text'>" . htmlspecialchars($row['titolo']) . "</div>";
+                            echo "<div class='section-image'>";
+                            echo "<a href='giardinaggio.html'><img src='" . htmlspecialchars($row['path']) . "' alt='utensileria'></a>";
+                            echo "</div>";
+                            echo "</td>";
+
+                            $count++;
+                        }
+                        echo "</tr>";
+                    }
+                ?>
             </table>
         </div>
+        <script src="dropdown.js"></script>
     </body>
 </html>

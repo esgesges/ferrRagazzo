@@ -1,5 +1,5 @@
 <?php
-    $conn = mysqli_connect("100.70.0.1", "root", "password", "ferramentaragazzo");
+    $conn = mysqli_connect("localhost", "root", "", "ferramentaragazzo");
     if (!$conn) {
         die("Connection failed: " . mysqli_connect_error());
     }
@@ -28,7 +28,7 @@
                     <div class="dropdown-item" data-value="ferramenta" data-href="ferramenta.php">Ferramenta</div>
                     <div class="dropdown-item" data-value="pitture" data-href="pitture.php">Pitture</div>
                     <div class="dropdown-item" data-value="pulizia" data-href="pulizia.php">Prodotti per la pulizia</div>
-                    <div class="dropdown-item" data-value="matElettrico" data-href="elettrico.php">Materiale elettrico</div>
+                    <div class="dropdown-item" data-value="matElettrico" data-href="matElettrico.php">Materiale elettrico</div>
                 </div>
             </div>
 
@@ -157,6 +157,7 @@
             <span class="tooltip">Torna su</span>
         </a>
         
+        <script src="dropdown.js"></script>
         <script>
             
             // Scroll to top button visibility
@@ -178,45 +179,7 @@
                 });
             });
             
-            // Custom dropdown behavior
-            (function() {
-                const dropdown = document.getElementById('menuP');
-                if (!dropdown) return;
-                const toggle = dropdown.querySelector('.dropdown-toggle');
-                const menu = dropdown.querySelector('.dropdown-menu');
-                if (!toggle || !menu) return;
-
-                function closeMenu() {
-                    dropdown.classList.remove('open');
-                }
-
-                toggle.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    dropdown.classList.toggle('open');
-                });
-
-                menu.addEventListener('click', function(e) {
-                    const item = e.target.closest('.dropdown-item');
-                    if (!item) return;
-                    const label = item.textContent.trim();
-                    const href = item.getAttribute('data-href');
-                    toggle.textContent = label;
-                    closeMenu();
-                    if (href) {
-                        window.location.href = href;
-                    }
-                });
-
-                document.addEventListener('click', function() {
-                    closeMenu();
-                });
-
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape') {
-                        closeMenu();
-                    }
-                });
-            })();
+            // Dropdown functionality is now in dropdown.js
             
             // No smooth scrolling
         </script>
