@@ -3,30 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informazioni - Ferr Ragazzo</title>
+    <title>Informazioni - Ferramenta Ragazzo</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 </head>
 <body>
-        <header>
-            <h1>Ferramenta Ragazzo</h1>
-            <div class="header-buttons">
-                <button onclick="window.location.href='index.php'">Home</button>
+    <header>
+        <a href="index.php">
+            <img id="logo" src="img/logo.png" alt="Ferramenta Ragazzo logo">                
+        </a>
+        
+        <div class="dropdown" id="menuP">
+            <button type="button" class="dropdown-toggle">Prodotti</button>
+            <div class="dropdown-menu">
+                <div class="dropdown-item" data-value="utensileria" data-href="utensileria.php">Utensileria</div>
+                <div class="dropdown-item" data-value="giardinaggio" data-href="giardinaggio.php">Giardinaggio</div>
+                <div class="dropdown-item" data-value="ferramenta" data-href="ferramenta.php">Ferramenta</div>
+                <div class="dropdown-item" data-value="pitture" data-href="pitture.php">Pitture</div>
+                <div class="dropdown-item" data-value="pulizia" data-href="pulizia.php">Prodotti per la pulizia</div>
+                <div class="dropdown-item" data-value="matElettrico" data-href="matElettrico.php">Materiale elettrico</div>
             </div>
-        </header>
-        <div class="container">
+        </div>
 
-            <label for="categoria">Categoria</label>
-            <select id="categoria" name="categoria">
-            <option value="viti">Viti</option>
-            <option value="bulloni">Bulloni</option>
-            <option value="utensili">Utensili</option>
-            </select>
-
-            <h1>INFO</h1>
+        <div class="header-buttons">
+            <button onclick="window.location.href='info.html'">INFO</button>
+        </div>
+    </header>
+        <div style="color: white; text-align: center;" class="container">
+            <h1>Informazioni su di noi</h1>
             <div class="content-section">
-            <div id="storia">
+            <div style="margin-left: 50px; margin-right: 50px;" id="storia">
                 <p>1 SETTEMBRE 2020 abbiamo raggiunto un sorprendente obiettivo... 50 ANNI di ATTIVITA' Siamo presenti sul nostro territorio dal 1970, con il tempo abbiamo ampliato sempre di più la gamma di prodotti,  con la necessità, quindi, di cercare strutture sempre più grandi, ma rimanendo sempre a Palazzolo. Oltre alla vendita di prodotti di Ferramenta, Colori e Casalinghi, con gli anni ci siamo specializzati nella vendita ed installazione di ZANZARIERE di vario tipo per ogni esigenza. Nella nostra gamma di prodotti, puoi trovare: Scale, Cilindri, Serrature, Accessori per giardinaggio, Raccordi, Cassette posta, Utensili manuali ed elettrici.. Materiale elettrico: spine, prese, ciabatte, prolunghe... , Tovagliato cerato, Detergenti per la casa, sia professionali che Biologici (in bottiglia o sfusi) Bottiglie scure per olio o trasparenti in varie misure Lattine per olio 2lt - 3lt - 5lt Fusti olio da 10lt fino a 50lt e tanto altro.....</p>
             </div>
             <div class="contact-info">
@@ -60,7 +67,7 @@
                 </ul>
             </div>
             
-            <div class="newsletter-section">
+            <div style="margin-top: 20px;" class="newsletter-section">
                 <h2>Iscriviti alla newsletter</h2>
                 <div class="newsletter-form">
                     <div class="input-icon-wrapper">
@@ -71,20 +78,5 @@
                 </div>
             </div>
         </div>
-        
-        <script>
-        
-        // Add hover effect to feature items
-        document.querySelectorAll('.features-list li').forEach(item => {
-            item.addEventListener('mouseenter', function() {
-                this.classList.add('active');
-            });
-            item.addEventListener('mouseleave', function() {
-                this.classList.remove('active');
-            });
-        });
-        
-        // No smooth scrolling
-    </script>
     </body>
 </html>
