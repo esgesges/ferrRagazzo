@@ -27,9 +27,9 @@ $currentCat = $currentCat ?? null;
                 <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="dropdown-menu" role="menu">
-                <?php foreach ($categories as $slug => $cat): ?>
+                <?php foreach ($categories as $slug => $navCat): ?>
                     <div class="dropdown-item <?= $currentCat === $slug ? 'active' : '' ?>" role="menuitem" data-value="<?= $slug ?>" data-href="<?= $slug ?>.php">
-                        <i class="<?= catIcon($slug) ?>"></i> <?= htmlspecialchars($cat['title']) ?>
+                        <i class="<?= catIcon($slug) ?>"></i> <?= htmlspecialchars($navCat['title']) ?>
                     </div>
                 <?php endforeach; ?>
             </div>

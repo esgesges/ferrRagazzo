@@ -7,6 +7,7 @@ if (!$cat) { http_response_code(404); die('Categoria non trovata'); }
 $pageTitle = $cat['title'];
 $currentCat = $catSlug;
 require __DIR__ . '/header.php';
+$cat = $categories[$catSlug];   // restore after header.php
 
 $products = [];
 $safeTable = mysqli_real_escape_string($conn, $cat['table']);
