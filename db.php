@@ -6,6 +6,11 @@ if (!$conn) {
 }
 mysqli_set_charset($conn, "utf8mb4");
 
+// Format a numeric price as Italian euro: 1234.5 -> "€ 1.234,50"
+function formatEuro($value) {
+    return '€ ' . number_format((float)$value, 2, ',', '.');
+}
+
 // Category registry: slug => [table, title, image]
 $categories = [
     'utensileria'  => ['table' => 'utensileria',  'title' => 'Utensileria',           'image' => 'img/accessori.png'],

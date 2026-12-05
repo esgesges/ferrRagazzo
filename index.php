@@ -4,10 +4,18 @@ require __DIR__ . '/db.php';
 $rows = []; $titles = []; $descs = [];
 $result = mysqli_query($conn, "SELECT * FROM prodotti");
 if ($result) {
+    $seasonal = []; $regular = [];
     while ($row = mysqli_fetch_assoc($result)) {
-        $rows[] = $row['path']; $titles[] = $row['titolo']; $descs[] = $row['descrizione'];
+        $item = ['path' => $row['path'], 'titolo' => $row['titolo'], 'descrizione' => $row['descrizione']];
+        if (!empty($row['stagionale'])) { $seasonal[] = $item; } else { $regular[] = $item; }
     }
     mysqli_free_result($result);
+    // Prioritize seasonal items in the home rotator
+    foreach (array_merge($seasonal, $regular) as $item) {
+        $rows[] = $item['path'];
+        $titles[] = $item['titolo'];
+        $descs[] = $item['descrizione'];
+    }
 }
 $pageTitle = 'Home';
 require __DIR__ . '/header.php';

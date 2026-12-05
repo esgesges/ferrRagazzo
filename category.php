@@ -18,6 +18,12 @@ if ($result) {
     }
     mysqli_free_result($result);
 }
+// Seasonal items first (explicit split => stable regardless of PHP version)
+$seasonal = []; $regular = [];
+foreach ($products as $p) {
+    if (!empty($p['stagionale'])) { $seasonal[] = $p; } else { $regular[] = $p; }
+}
+$products = array_merge($seasonal, $regular);
 ?>
 <main class="container">
     <div class="page-hero">
@@ -35,14 +41,37 @@ if ($result) {
     <?php else: ?>
         <div class="product-grid">
             <?php foreach ($products as $p): ?>
-                <article class="product-card">
+                <?php
+                    $hasPrice = isset($p['prezzo']) && $p['prezzo'] !== null && $p['prezzo'] !== '';
+                    $sconto = (int)($p['sconto'] ?? 0);
+                    $hasDiscount = $hasPrice && $sconto > 0;
+                    $prezzoOriginale = $hasPrice ? (float)$p['prezzo'] : 0.0;
+                    $prezzoScontato = $hasDiscount ? $prezzoOriginale * (1 - $sconto / 100) : $prezzoOriginale;
+                ?>
+                <article class="product-card<?= !empty($p['stagionale']) ? ' is-seasonal' : '' ?>">
                     <div class="product-image">
                         <img src="<?= htmlspecialchars($p['path'] ?? '') ?>" alt="<?= htmlspecialchars($p['titolo'] ?? $cat['title']) ?>" loading="lazy">
+                        <?php if ($hasDiscount): ?>
+                            <span class="discount-badge">-<?= $sconto ?>%</span>
+                        <?php endif; ?>
+                        <?php if (!empty($p['stagionale'])): ?>
+                            <span class="season-chip"><?= htmlspecialchars($p['stagione'] ?: 'Stagionale') ?></span>
+                        <?php endif; ?>
                     </div>
                     <div class="product-body">
                         <h2><?= htmlspecialchars($p['titolo'] ?? '') ?></h2>
                         <?php if (!empty($p['descrizione'])): ?>
                             <p class="product-desc"><?= htmlspecialchars($p['descrizione']) ?></p>
+                        <?php endif; ?>
+                        <?php if ($hasPrice): ?>
+                            <p class="product-price">
+                                <?php if ($hasDiscount): ?>
+                                    <span class="price-old"><?= formatEuro($prezzoOriginale) ?></span>
+                                    <span class="price-new"><?= formatEuro($prezzoScontato) ?></span>
+                                <?php else: ?>
+                                    <span class="price-new"><?= formatEuro($prezzoOriginale) ?></span>
+                                <?php endif; ?>
+                            </p>
                         <?php endif; ?>
                     </div>
                 </article>

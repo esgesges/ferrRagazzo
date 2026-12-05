@@ -290,12 +290,67 @@ button:hover, .btn:hover { background: var(--accent); color: #fff; transform: tr
 
 .product-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
 
-.product-image { padding: 12px 12px 0; }
+.product-image { padding: 12px 12px 0; position: relative; }
 .product-image img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 12px;
+}
+
+/* Discount badge (top-left of the image) */
+.discount-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #dc2626;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    z-index: 2;
+}
+
+/* Seasonal chip (top-right of the image) */
+.season-chip {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    z-index: 2;
+}
+
+/* Subtle highlight for seasonal cards */
+.product-card.is-seasonal { border-color: var(--accent); }
+
+/* Price row */
+.product-price {
+    margin: 10px 0 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.price-new {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--ink);
+}
+.price-old {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
 }
 
 .product-body { padding: 14px 16px 18px; }
