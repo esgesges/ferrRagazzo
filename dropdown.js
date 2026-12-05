@@ -8,11 +8,13 @@
 
     function closeMenu() {
         dropdown.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
     }
 
     toggle.addEventListener('click', function(e) {
         e.stopPropagation();
-        dropdown.classList.toggle('open');
+        const open = dropdown.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
     menu.addEventListener('click', function(e) {
@@ -20,7 +22,9 @@
         if (!item) return;
         const label = item.textContent.trim();
         const href = item.getAttribute('data-href');
-        toggle.textContent = label;
+        const labelEl = toggle.querySelector('.dropdown-label');
+        if (labelEl) labelEl.textContent = label;
+        else toggle.textContent = label;
         closeMenu();
         if (href) {
             window.location.href = href;

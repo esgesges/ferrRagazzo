@@ -1,187 +1,57 @@
 <?php
-    $conn = mysqli_connect("localhost", "root", "", "ferramentaragazzo");
-    if (!$conn) {
-        die("Connection failed: " . mysqli_connect_error());
+require __DIR__ . '/db.php';
+
+$rows = []; $titles = []; $descs = [];
+$result = mysqli_query($conn, "SELECT * FROM prodotti");
+if ($result) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $rows[] = $row['path']; $titles[] = $row['titolo']; $descs[] = $row['descrizione'];
     }
+    mysqli_free_result($result);
+}
+$pageTitle = 'Home';
+require __DIR__ . '/header.php';
 ?>
-
-
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Ferramenta Ragazzo</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styles.css">
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    </head>
-    <body>
-        <header>
-            <img id="logo" src="img/logo.png" alt="Ferramenta Ragazzo logo">
-            
-            <div class="dropdown" id="menuP">
-                <button type="button" class="dropdown-toggle">Prodotti</button>
-                <div class="dropdown-menu">
-                    <div class="dropdown-item" data-value="utensileria" data-href="utensileria.php">Utensileria</div>
-                    <div class="dropdown-item" data-value="giardinaggio" data-href="giardinaggio.php">Giardinaggio</div>
-                    <div class="dropdown-item" data-value="ferramenta" data-href="ferramenta.php">Ferramenta</div>
-                    <div class="dropdown-item" data-value="pitture" data-href="pitture.php">Pitture</div>
-                    <div class="dropdown-item" data-value="pulizia" data-href="pulizia.php">Prodotti per la pulizia</div>
-                    <div class="dropdown-item" data-value="matElettrico" data-href="matElettrico.php">Materiale elettrico</div>
-                </div>
-            </div>
-
-            <div class="header-buttons">
-                <button onclick="window.location.href='info.html'">INFO</button>
-            </div>
-        </header>
-        <div id="offerte">
-            <div id="offDesc">
-
-                <?php
-                    $rows = [];
-                    $titles = [];
-                    $descs = [];
-                    $sql = "SELECT * FROM prodotti";
-                    $result = $conn->query($sql);
-                    if ($result) {
-                        while ($row = mysqli_fetch_assoc($result)) {
-                            $rows[] = '' . $row['path'];
-                            $titles[] = $row['titolo'];
-                            $descs[] = $row['descrizione'];
-                        }
-                    }
-                ?>
-                <div id="text-content">
-                    <h1 id="offTitle">Titolo</h1>
-                    <p id="offDescription">Descrizione</p>
-                </div>
-                <div id="offImg"><img id="rotator" src="<?=!empty($rows) ? $rows[0] : 'img/ferrRagazzo.svg'?>" alt="Ferramenta Ragazzo"></div>
-                
-                <script>
-                    document.addEventListener('DOMContentLoaded', function() {
-                        const imgs = <?=json_encode($rows)?>;
-                        const titles = <?=json_encode($titles)?>;
-                        const descs = <?=json_encode($descs)?>;
-                        
-                        if (imgs.length > 0) {
-                            let i = 0;
-                            
-                            // Function to update the display
-                            function updateDisplay() {
-                                document.getElementById('rotator').src = imgs[i];
-                                document.getElementById('offTitle').innerHTML = titles[i];
-                                document.getElementById('offDescription').innerHTML = descs[i];
-                            }
-                            
-                            // Update immediately with first item
-                            updateDisplay();
-                            
-                            // Then start the interval
-                            setInterval(() => {
-                                i += 1;
-                                if (i >= imgs.length) {
-                                    i = 0;
-                                }
-                                updateDisplay();
-                            }, 6000);
-                        }
-                    });
-                </script>
-            </div>
+<main>
+    <section id="offerte" aria-label="Offerte in evidenza">
+        <div id="text-content">
+            <h1 id="offTitle"><?= htmlspecialchars($titles[0] ?? 'Ferramenta Ragazzo') ?></h1>
+            <p id="offDescription"><?= htmlspecialchars($descs[0] ?? 'I nostri prodotti, la nostra passione') ?></p>
         </div>
-        <div class="container">
-            <h1 id="cco">CHE COSA OFFRIAMO</h1>
-            <table id="offTable">
+        <div id="offImg"><img id="rotator" src="<?= htmlspecialchars($rows[0] ?? 'img/ferrRagazzo.svg') ?>" alt="Ferramenta Ragazzo"></div>
+    </section>
 
-                <tr>
-                    <td>
-                        <div class="section-text">Utensileria</div>
-                        <div class="section-image">
-                            <a href="utensileria.html">
-                                <img src="img/accessori.png" alt="Utensileria">
-                            </a>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="section-text">Giardinaggio</div>
-                        <div class="section-image">
-                            <a href="giardinaggio.html">
-                                <img src="img/giardinaggio.png" alt="Giardinaggio">
-                            </a>
-                        </div>
-                    </td>            
-                </tr>
-                <tr>
-                    <td>
-                        <div class="section-text">Ferramenta</div>
-                        <div class="section-image">
-                            <a href="ferramenta.html">
-                                <img src="img/ferrRagazzo.svg" alt="Ferramenta">
-                            </a>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="section-text">Pitture</div>
-                        <div class="section-image">
-                            <a href="pitture.html">
-                                <img src="img/ferrRagazzo.svg" alt="Pitture">
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="section-text">Prodotti per la pulizia</div>
-                        <div class="section-image">
-                            <a href="pulizia.html">
-                                <img src="img/ferrRagazzo.svg" alt="Prodotti per la pulizia">
-                            </a>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="section-text">Materiale elettrico</div>
-                        <div class="section-image">
-                            <a href="elettrico.html">
-                                <img src="img/ferrRagazzo.svg" alt="Materiale elettrico">
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-            </table>
+    <div class="container">
+        <h1 id="cco">CHE COSA OFFRIAMO</h1>
+        <div class="category-grid">
+            <?php foreach ($categories as $slug => $cat): ?>
+                <a class="section-card" href="<?= $slug ?>.php">
+                    <div class="section-image">
+                        <img src="<?= htmlspecialchars($cat['image']) ?>" alt="<?= htmlspecialchars($cat['title']) ?>" loading="lazy">
+                    </div>
+                    <div class="section-text"><?= htmlspecialchars($cat['title']) ?></div>
+                </a>
+            <?php endforeach; ?>
         </div>
-        <!-- Floating action buttons -->
-        <a href="#" class="floating-btn scroll-top-btn" id="scrollTopBtn">
-            <i class="fas fa-arrow-up"></i>
-            <span class="tooltip">Torna su</span>
-        </a>
-        
-        <script src="dropdown.js"></script>
-        <script>
-            
-            // Scroll to top button visibility
-            window.addEventListener('scroll', function() {
-                const scrollTopBtn = document.getElementById('scrollTopBtn');
-                if (window.pageYOffset > 300) {
-                    scrollTopBtn.classList.add('visible');
-                } else {
-                    scrollTopBtn.classList.remove('visible');
-                }
-            });
-            
-            // Smooth scroll to top
-            document.getElementById('scrollTopBtn').addEventListener('click', function(e) {
-                e.preventDefault();
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-            
-            // Dropdown functionality is now in dropdown.js
-            
-            // No smooth scrolling
-        </script>
-    </body>
-</html>
+    </div>
+</main>
+<script>
+    (function() {
+        const imgs = <?= json_encode($rows, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        const titles = <?= json_encode($titles, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        const descs = <?= json_encode($descs, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        const rotator = document.getElementById('rotator');
+        const titleEl = document.getElementById('offTitle');
+        const descEl = document.getElementById('offDescription');
+        if (!imgs.length || !rotator) return;
+        let i = 0;
+        function updateDisplay() {
+            rotator.src = imgs[i];
+            titleEl.textContent = titles[i] ?? '';
+            descEl.textContent = descs[i] ?? '';
+        }
+        updateDisplay();
+        setInterval(() => { i = (i + 1) % imgs.length; updateDisplay(); }, 6000);
+    })();
+</script>
+<?php require __DIR__ . '/footer.php'; ?>
