@@ -36,6 +36,7 @@ $currentCat = $currentCat ?? null;
         </div>
 
         <div class="header-buttons">
+            <a href="chiedicelo.php" class="btn"><i class="fa-solid fa-lightbulb"></i> CHIEDI</a>
             <a href="info.php" class="btn"><i class="fa-solid fa-circle-info"></i> INFO</a>
         </div>
     </header>

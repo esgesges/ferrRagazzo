@@ -11,10 +11,32 @@ require __DIR__ . '/header.php';
         <p>Nella nostra gamma di prodotti, puoi trovare: Scale, Cilindri, Serrature, Accessori per giardinaggio, Raccordi, Cassette posta, Utensili manuali ed elettrici, Materiale elettrico (spine, prese, ciabatte, prolunghe...), Tovagliato cerato, Detergenti per la casa sia professionali che biologici (in bottiglia o sfusi), Bottiglie scure per olio o trasparenti in varie misure, Lattine per olio 2lt – 3lt – 5lt, Fusti olio da 10lt fino a 50lt e tanto altro...</p>
 
         <div class="contact-info">
-            <div class="info-item"><i class="fa-solid fa-location-dot"></i><p>Via prele 11, 37060 Sona</p></div>
+            <div class="info-item"><i class="fa-solid fa-location-dot"></i><p>Via Prele 11, 37060 Sona</p></div>
             <div class="info-item"><i class="fa-solid fa-phone"></i><p><a href="tel:+390456080042">045 6080042</a></p></div>
             <div class="info-item"><i class="fa-solid fa-envelope"></i><p><a href="mailto:info@ferramentaragazzo.it">info@ferramentaragazzo.it</a></p></div>
             <div class="info-item"><i class="fa-solid fa-clock"></i><p>Lun–Ven: 8:30–12:30, 15:00–19:00</p></div>
+        </div>
+
+        <div class="map-section">
+            <h2><i class="fa-solid fa-map-location-dot"></i> Dove siamo</h2>
+            <iframe class="map-frame"
+                    src="https://maps.google.com/maps?q=Ferramenta%20Ragazzo%2C%20Via%20Prele%2011%2C%2037060%20Sona&z=15&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mappa di Ferramenta Ragazzo — Via Prele 11, Sona"
+                    allowfullscreen></iframe>
+            <div class="map-actions">
+                <a class="btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Ferramenta%20Ragazzo%2C%20Via%20Prele%2011%2C%2037060%20Sona">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Apri in Google Maps
+                </a>
+            </div>
+        </div>
+
+        <div class="request-cta">
+            <h2>Non trovi quello che cerchi?</h2>
+            <p>Usa il form <strong>Chiedicelo</strong>: scrivici il prodotto che non troviamo a catalogo e, se possibile, lo ordiniamo per te.</p>
+            <a class="btn" href="chiedicelo.php"><i class="fa-solid fa-lightbulb"></i> Vai al form Chiedicelo</a>
         </div>
 
         <div class="features-section">

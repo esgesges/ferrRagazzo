@@ -6,9 +6,10 @@
         </div>
         <div class="footer-col">
             <h3>Contatti</h3>
-            <p><i class="fa-solid fa-location-dot"></i> Via prele 11, 37060 Sona</p>
+            <p><i class="fa-solid fa-location-dot"></i> Via Prele 11, 37060 Sona</p>
             <p><i class="fa-solid fa-phone"></i> <a href="tel:+390456080042">045 6080042</a></p>
             <p><i class="fa-solid fa-envelope"></i> <a href="mailto:info@ferramentaragazzo.it">info@ferramentaragazzo.it</a></p>
+            <p><i class="fa-solid fa-lightbulb"></i> <a href="chiedicelo.php">Non lo trovi? Chiedicelo</a></p>
         </div>
         <div class="footer-col">
             <h3>Orari</h3>

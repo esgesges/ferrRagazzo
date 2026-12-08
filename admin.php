@@ -149,6 +149,17 @@ if (isset($_POST['delete_product']) && isset($_POST['product_id']) && $selectedT
     }
 }
 
+// ---- Handle "Chiedicelo" request deletion (POST) ----
+if (isset($_POST['delete_richiesta']) && isset($_POST['richiesta_id'])) {
+    $rid = mysqli_real_escape_string($conn, $_POST['richiesta_id']);
+    $delete_sql = "DELETE FROM richieste WHERE id = '$rid'";
+    if (mysqli_query($conn, $delete_sql)) {
+        $flash[] = ['type' => 'success', 'msg' => 'Richiesta eliminata.'];
+    } else {
+        addSqlError('delete_richiesta', $delete_sql, mysqli_error($conn));
+    }
+}
+
 // ---- Handle product add / update (POST) ----
 $isUpdate = isset($_POST['update_product']) && $_POST['update_product'] == '1';
 if (isset($_POST['add_product']) && $selectedTable && $primaryKey) {
@@ -457,5 +468,51 @@ $editMode = ($editProduct !== null);
                 <input type="submit" name="add_product" value="<?php echo $editMode ? 'Aggiorna Prodotto' : 'Salva Prodotto'; ?>">
             </form>
         </div>
+
+        <?php
+        // ---- "Chiedicelo": customer product requests ----
+        $rqTableExists = false;
+        if ($res = mysqli_query($conn, "SHOW TABLES LIKE 'richieste'")) {
+            $rqTableExists = (mysqli_num_rows($res) > 0);
+            mysqli_free_result($res);
+        }
+        ?>
+        <h2 style="margin-top: 30px;">Richieste clienti &mdash; "Chiedicelo"</h2>
+        <?php if (!$rqTableExists): ?>
+            <p class="muted">La tabella <code>richieste</code> non esiste ancora: verr&agrave; creata automaticamente alla prima richiesta inviata dal form.</p>
+        <?php else:
+            $rqRes = mysqli_query($conn, "SELECT * FROM richieste ORDER BY creato_at DESC LIMIT 200");
+            $rqCount = $rqRes ? mysqli_num_rows($rqRes) : 0;
+        ?>
+            <?php if ($rqCount === 0): ?>
+                <p class="muted">Nessuna richiesta ricevuta finora.</p>
+            <?php else: ?>
+                <table border="0">
+                    <tr>
+                        <th>Data</th>
+                        <th>Prodotto cercato</th>
+                        <th>Dettagli</th>
+                        <th>Contatti</th>
+                        <th>Azioni</th>
+                    </tr>
+                    <?php while ($rq = mysqli_fetch_assoc($rqRes)): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars((string)($rq['creato_at'] ?? '')); ?></td>
+                            <td><?php echo htmlspecialchars((string)($rq['prodotto'] ?? '')); ?></td>
+                            <td><?php echo htmlspecialchars((string)($rq['note'] ?? '')) ?: '<span class="muted">&mdash;</span>'; ?></td>
+                            <td><?php echo htmlspecialchars((string)($rq['contatti'] ?? '')) ?: '<span class="muted">&mdash;</span>'; ?></td>
+                            <td>
+                                <form method="post" style="display:inline;">
+                                    <input type="hidden" name="richiesta_id" value="<?php echo htmlspecialchars((string)$rq['id']); ?>">
+                                    <input type="submit" name="delete_richiesta" value="Elimina" class="delete-btn" onclick="return confirm('Eliminare questa richiesta?');">
+                                </form>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
+                    <?php if ($rqRes) { mysqli_free_result($rqRes); } ?>
+                </table>
+                <p class="hint">Ultime 200 richieste, dalla pi&ugrave; recente.</p>
+            <?php endif; ?>
+        <?php endif; ?>
     </body>
 </html>
